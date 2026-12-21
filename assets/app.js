@@ -13,7 +13,8 @@
       var d = c.dataset;
       if (q && d.text.indexOf(q) === -1) return false;
       if (city && d.city !== city) return false;
-      if (guests && !(+d.seated >= guests)) return false;
+      // Venues with no single guest count (rooms vary) stay in the list; their page says to ask by room.
+      if (guests && +d.seated > 0 && +d.seated < guests) return false;
       if (on.any && d.caterer !== "any") return false;
       if (on.self && d.self !== "true") return false;
       if (on.nofee && d.fee !== "none") return false;
@@ -57,6 +58,7 @@
       if (cs) cs.value = ""; if (gs) gs.value = "0"; if (qs) qs.value = "";
       render();
     });
+    render();
   }
 
   // Lead and venue forms. Saves submissions to Supabase via data-endpoint.
