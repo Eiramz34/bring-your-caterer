@@ -1,0 +1,66 @@
+name: Weekly listing link check
+# Checks every outside link on listing pages each Monday and keeps one open issue
+# listing the links that look broken, so stale listings get noticed.
+on:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links
+        run: |
+          python3 - <<'PY'
+          import os, re, glob, html, urllib.request, urllib.error, socket, concurrent.futures as cf
+          pages = [p for d in ("caterers", "venues") for p in glob.glob(f"{d}/*/index.html")]
+          links = {}
+          for p in pages:
+              for h in re.findall(r'href="(https?://[^"]+)"', open(p).read()):
+                  h = html.unescape(h)
+                  if any(x in h for x in ("taquizasdfw.com", "bringyourcatererdfw.com", "fonts.g", "cloudflareinsights")):
+                      continue
+                  links.setdefault(h, set()).add(os.path.dirname(p))
+          UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          def check(u):
+              for m in ("HEAD", "GET"):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(u, method=m, headers={"User-Agent": UA}), timeout=25)
+                      return u, r.status
+                  except urllib.error.HTTPError as e:
+                      if m == "HEAD" and e.code in (403, 404, 405, 429, 500, 501, 503):
+                          continue
+                      return u, e.code
+                  except Exception as e:
+                      if m == "HEAD":
+                          continue
+                      return u, type(e).__name__
+              return u, "?"
+          bad = []
+          with cf.ThreadPoolExecutor(12) as ex:
+              for u, st in ex.map(check, sorted(links)):
+                  if isinstance(st, int) and (st < 400 or st in (401, 403, 405, 429, 999)):
+                      continue
+                  bad.append((u, st))
+          lines = [f"- {st}: {u} (on {', '.join(sorted(links[u]))})" for u, st in bad]
+          body = ("Links on listing pages that failed this week's check. 403 and 429 are skipped because many sites block bots. "
+                  "Open each one by hand before changing a listing.\n\n" + "\n".join(lines)) if bad else ""
+          open("report.md", "w").write(body)
+          print(f"{len(links)} links checked, {len(bad)} look broken")
+          print(body)
+          PY
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Listing links to check"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -s report.md ]; then
+            if [ -n "$num" ]; then gh issue edit "$num" --body-file report.md; else gh issue create --title "$title" --body-file report.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All listing links passed this week's check."
+          fi

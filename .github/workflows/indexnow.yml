@@ -1,0 +1,45 @@
+name: Tell search engines about changed pages
+# IndexNow: free, no account. Tells Bing, Yandex, Seznam and others which pages changed after each push.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Send changed URLs to IndexNow
+        env:
+          HOST: bringyourcatererdfw.com
+          KEY: f0a9f2165e9866f12b4acc3305374e9e
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, re, json, subprocess, urllib.request
+          host, key = os.environ["HOST"], os.environ["KEY"]
+          if os.environ["EVENT"] == "workflow_dispatch":
+              urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+          else:
+              out = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+              urls = []
+              for f in out:
+                  if f.endswith("index.html") and os.path.exists(f):
+                      d = os.path.dirname(f)
+                      urls.append(f"https://{host}/" + (d + "/" if d else ""))
+          urls = sorted(set(urls))[:10000]
+          print(len(urls), "urls")
+          if not urls:
+              raise SystemExit(0)
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow status", r.status)
+          PY
