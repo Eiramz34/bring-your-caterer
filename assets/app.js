@@ -79,7 +79,7 @@
       function show(msg, bad) { ok.textContent = msg; ok.hidden = false; ok.classList.toggle("error", !!bad); }
       var thanks = form.dataset.type === "listing"
         ? (es ? "¡Gracias! Revisaremos su información y le escribiremos pronto." : "Thanks! We'll review your listing and get back to you soon.")
-        : (es ? "¡Listo! Recibirá cotizaciones en 1–2 días hábiles." : "Done! Expect quotes within 1–2 business days.");
+        : (es ? "¡Listo! Le escribiremos pronto para ayudarle a encontrar proveedor." : "Done! We'll be in touch soon to help you find a caterer.");
       // Spam traps: hidden honeypot field, or a form sent faster than a person can fill it.
       if (data.company_website || Date.now() - t0 < 2500) { form.reset(); show(thanks); return; }
       if (!form.dataset.endpoint) { show(es ? "Gracias. Esta es una vista previa: el formulario se activará al publicar el sitio." : "Thanks. This is a preview: the form goes live when the site launches."); return; }
