@@ -4,17 +4,17 @@
   var es = (document.documentElement.lang || "").slice(0, 2) === "es";
   var T = es ? {
     feat: "Destacado", empty: "Su negocio aquí: aparezca primero en esta página.",
-    cta: "Destaque su negocio", pv: "Vista previa: así se vería {n} como Destacado en esta página. Solo la ve quien tenga este enlace.",
-    get: "Quiero ser Destacado", close: "Cerrar vista previa"
+    cta: "Vea dónde aparecería", pay: "Ser Destacado: $49.99/mes + $50 de inicio", pv: "Vista previa: así se vería {n} como Destacado en esta página. Solo la ve quien tenga este enlace.",
+    get: "Ser Destacado por $49.99/mes", close: "Cerrar vista previa"
   } : {
     feat: "Featured", empty: "Your business here: show up first on this page.",
-    cta: "Feature your business", pv: "Preview: this is how {n} would show as Featured on this page. Only people with this link see it.",
-    get: "Get Featured", close: "Close preview"
+    cta: "See where you'd show up", pay: "Get Featured: $49.99/month + $50 setup", pv: "Preview: this is how {n} would show as Featured on this page. Only people with this link see it.",
+    get: "Get Featured for $49.99/month", close: "Close preview"
   };
   var band = document.querySelector("[data-featband]");
   var list = document.querySelector("[data-list]");
   if (!band || !list) return;
-  var join = band.dataset.join;
+  var join = band.dataset.join, pay = band.dataset.pay;
   var slugOf = function (c) { var h = (c.getAttribute("href") || "").replace(/\/$/, ""); return h.slice(h.lastIndexOf("/") + 1); };
   var cards = Array.prototype.slice.call(list.querySelectorAll("a.card"));
   var paid = cards.filter(function (c) { return c.dataset.feat === "1"; });
@@ -39,6 +39,10 @@
   h.querySelector("h2").textContent = band.dataset.title;
   var a = h.querySelector("a"); a.href = join; a.textContent = T.cta;
   band.appendChild(h);
+  if (pay) {
+    var pb = document.createElement("a"); pb.className = "btn primary fpay"; pb.href = pay; pb.rel = "noopener"; pb.textContent = T.pay;
+    h.appendChild(pb);
+  }
   if (shown.length) band.appendChild(inner);
   else {
     var e = document.createElement("a"); e.className = "featempty"; e.href = join;
@@ -50,7 +54,7 @@
     var bar = document.createElement("div"); bar.className = "pvbar"; bar.setAttribute("role", "status");
     bar.innerHTML = '<p></p><div class="pvbtns"><a class="btn primary"></a><a class="linkbtn pvclose"></a></div>';
     bar.querySelector("p").textContent = T.pv.replace("{n}", name);
-    var g = bar.querySelector(".btn"); g.href = join + (join.indexOf("?") < 0 ? "?" : "&") + "listing=" + encodeURIComponent(pv); g.textContent = T.get;
+    var g = bar.querySelector(".btn"); g.href = pay || (join + (join.indexOf("?") < 0 ? "?" : "&") + "listing=" + encodeURIComponent(pv)); g.rel = "noopener"; g.textContent = T.get;
     var x = bar.querySelector(".pvclose"); x.href = location.pathname; x.textContent = T.close;
     band.parentNode.insertBefore(bar, band);
     var m = document.querySelector('meta[name="robots"]');
