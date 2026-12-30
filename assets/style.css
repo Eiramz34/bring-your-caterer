@@ -136,3 +136,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .qform .qmore{font-size:14px;color:var(--muted);text-align:center}
 .qform .notice{margin-top:0}
 @media (max-width:420px){.qform .grid2{grid-template-columns:1fr}}
+.ctwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+.ctable{min-width:760px;font-size:14px;margin-top:0}
+.ctable th,.ctable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctable th{width:auto;color:var(--muted);font-weight:600;white-space:nowrap}
+.ctable tr:last-child td{border-bottom:0}
