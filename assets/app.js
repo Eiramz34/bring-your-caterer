@@ -95,3 +95,38 @@
     });
   }
 })();
+
+// Click counting: logs Call, Website, Directions and Source clicks on listing pages to Supabase.
+// Stores only site, listing, button and page language (no IPs or personal data). Insert-only public key.
+(function () {
+  var SITE = "byc";
+  var ENDPOINT = "https://dwpnqxpmvqwdfnbrsvud.supabase.co/rest/v1/listing_clicks";
+  var KEY = "sb_publishable_c0AsIwtwpAQ-UFyj4vbTgA_mrB0vnd6";
+  var m = location.pathname.match(/^\/(?:es\/)?(?:caterers|taqueros|venues|salones|rentals|rentas|market|pulga)\/([a-z0-9-]+)\/?(?:index\.html)?$/);
+  if (!m) return;
+  var listing = m[1], lang = (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en", last = {};
+  function kind(a) {
+    var h = a.getAttribute("href") || "";
+    if (/^tel:/i.test(h)) return "call";
+    if (!/^https?:\/\//i.test(h) || a.hostname === location.hostname) return null;
+    if (/(^|\.)(taquizasdfw|bringyourcatererdfw|rentasdfw|pulgafinder)\.com$/i.test(a.hostname)) return null;
+    if (/google\.[a-z.]+\/maps|maps\.google\.|maps\.apple\.com/i.test(a.href)) return "directions";
+    if (/^(view source|ver fuente)/i.test((a.textContent || "").trim())) return "source";
+    return "website";
+  }
+  function log(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var b = kind(a);
+    if (!b) return;
+    var now = Date.now();
+    if (last[b] && now - last[b] < 2000) return;
+    last[b] = now;
+    try {
+      fetch(ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", "apikey": KEY, "Prefer": "return=minimal" }, body: JSON.stringify({ site: SITE, listing: listing, button: b, language: lang }) }).catch(function () {});
+    } catch (err) {}
+  }
+  document.addEventListener("click", log, true);
+  document.addEventListener("auxclick", log, true);
+})();
