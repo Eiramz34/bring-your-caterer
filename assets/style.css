@@ -128,3 +128,11 @@ footer{color:var(--muted);font-size:13px;padding:28px 16px 12px;text-align:cente
 main{scroll-margin-top:70px}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ad-label{color:#6f736f}
+
+/* Short quote form (qform), shown in place of the old quote button */
+.qform .qsub{margin:-4px 0 0;color:var(--muted);font-size:14.5px}
+.qform .field{margin:0}
+.qform .consent{margin:0;font-size:14px}
+.qform .qmore{font-size:14px;color:var(--muted);text-align:center}
+.qform .notice{margin-top:0}
+@media (max-width:420px){.qform .grid2{grid-template-columns:1fr}}
