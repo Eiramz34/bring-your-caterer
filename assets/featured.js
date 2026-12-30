@@ -5,11 +5,11 @@
   var T = es ? {
     feat: "Destacado", empty: "Su negocio aquí: aparezca primero en esta página.",
     cta: "Vea dónde aparecería", pay: "Ser Destacado: $49.99/mes + $50 de inicio", pv: "Vista previa: así se vería {n} como Destacado en esta página. Solo la ve quien tenga este enlace.",
-    get: "Ser Destacado por $49.99/mes", close: "Cerrar vista previa"
+    get: "Ser Destacado: $49.99/mes + $50 de inicio", close: "Cerrar vista previa"
   } : {
     feat: "Featured", empty: "Your business here: show up first on this page.",
     cta: "See where you'd show up", pay: "Get Featured: $49.99/month + $50 setup", pv: "Preview: this is how {n} would show as Featured on this page. Only people with this link see it.",
-    get: "Get Featured for $49.99/month", close: "Close preview"
+    get: "Get Featured: $49.99/month + $50 setup", close: "Close preview"
   };
   var band = document.querySelector("[data-featband]");
   var list = document.querySelector("[data-list]");
