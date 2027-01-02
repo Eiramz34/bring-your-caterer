@@ -182,3 +182,23 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .family a{font-weight:600;text-decoration:none}
 .family a:hover,.family a:focus{text-decoration:underline}
 .family li span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* kit detail pages + kit buttons (2027-01-02) */
+.kit-btns{display:flex;flex-wrap:wrap;gap:8px}
+.kit-btns .btn{align-self:auto}
+.kit b a{color:inherit}
+.kitpage .lead{font-size:17px}
+.kithero{display:grid;gap:18px;margin:18px 0 8px}
+.kithero img,.kitpage figure img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.kitbuy{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kitprice{font-size:18px;margin:0 0 10px}
+.kitprice .kit-reg{font-size:26px;font-weight:700}
+.kitfacts{margin:12px 0 0;padding-left:18px;font-size:14.5px}
+.kitfacts li{margin:3px 0}
+.kitnote{font-size:13px;color:var(--muted);margin:10px 0 0}
+.kitlist li{margin:6px 0}
+.kitpage figure{margin:12px 0;max-width:460px}
+.kitpage figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.kitcta{background:#fdf6ec;border:1px solid #efdcc0;border-radius:12px;padding:16px;margin:24px 0 8px}
+.kitcta p{margin:4px 0 10px}
+@media(min-width:760px){.kithero{grid-template-columns:3fr 2fr;align-items:start}}
