@@ -19,7 +19,7 @@
 <script>
 (function(){
   var q=new URLSearchParams(location.search),t=q.get("t")||"",es=q.get("l")==="es";
-  if(es){document.documentElement.lang="es";document.getElementById("h").textContent="Cancelar suscripción";}
+  if(es){document.documentElement.lang="es";document.getElementById("h").textContent="Cancelar suscripción";document.getElementById("m").textContent="Un momento…";}
   var m=document.getElementById("m");
   function say(en,sp){m.textContent=es?sp:en;}
   if(!/^[0-9a-f-]{36}$/i.test(t)){say("This link is missing its code. Reply to any of our emails with the word unsubscribe and we'll take you off the list.","A este enlace le falta su código. Responda a cualquiera de nuestros correos con la palabra cancelar y lo quitamos de la lista.");return;}
