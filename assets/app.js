@@ -1,3 +1,5 @@
+// Loads the ads loader (assets/ads.js), which stays off until the site is approved for AdSense.
+(function () { var c = document.currentScript; if (!c || !c.src) return; var a = document.createElement("script"); a.src = c.src.replace(/app\.js(\?.*)?$/, "ads.js"); a.async = true; document.head.appendChild(a); })();
 // Client-side filters for listing pages + lead form handling. No dependencies.
 (function () {
   var box = document.querySelector("[data-filters]");
