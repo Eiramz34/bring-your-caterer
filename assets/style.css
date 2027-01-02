@@ -202,3 +202,18 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .kitcta{background:#fdf6ec;border:1px solid #efdcc0;border-radius:12px;padding:16px;margin:24px 0 8px}
 .kitcta p{margin:4px 0 10px}
 @media(min-width:760px){.kithero{grid-template-columns:3fr 2fr;align-items:start}}
+
+/* Free checklist signup box */
+.cbox{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px;margin:22px 0 8px;box-shadow:var(--shadow)}
+.cbox h2,.cbox h3{margin:0 0 4px;font-size:19px}
+.cbox>p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.cform{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cform input[type=email]{flex:1 1 220px;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.cform .btn{flex:0 0 auto}
+.cform .cform-fine{flex-basis:100%;margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform .notice{flex-basis:100%;margin:0;font-size:14px}
+.cform .notice.error{color:var(--no)}
+.cform-done p{margin:0 0 10px}
+.cform-done .cform-fine{font-size:12.5px;color:var(--muted);margin-top:8px}
+.clpage .clshot{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin:14px 0}

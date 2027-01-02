@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe / Cancelar suscripción | Bring Your Caterer DFW</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/style.css?v=20270102k">
+</head>
+<body>
+<main class="wrap" id="main"><section class="page">
+<h1 id="h">Unsubscribe</h1>
+<p id="m">One moment…</p>
+<p><a href="/">Bring Your Caterer DFW</a></p>
+</section></main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),t=q.get("t")||"",es=q.get("l")==="es";
+  if(es){document.documentElement.lang="es";document.getElementById("h").textContent="Cancelar suscripción";}
+  var m=document.getElementById("m");
+  function say(en,sp){m.textContent=es?sp:en;}
+  if(!/^[0-9a-f-]{36}$/i.test(t)){say("This link is missing its code. Reply to any of our emails with the word unsubscribe and we'll take you off the list.","A este enlace le falta su código. Responda a cualquiera de nuestros correos con la palabra cancelar y lo quitamos de la lista.");return;}
+  fetch("https://dwpnqxpmvqwdfnbrsvud.supabase.co/rest/v1/rpc/checklist_unsubscribe",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_c0AsIwtwpAQ-UFyj4vbTgA_mrB0vnd6"},body:JSON.stringify({p_token:t})})
+   .then(function(r){if(!r.ok)throw 0;return r.json();})
+   .then(function(ok){ok?say("You're unsubscribed. You won't get more emails from us.","Listo, canceló su suscripción. Ya no le mandaremos más correos."):say("We couldn't find that subscription. Reply to any of our emails with the word unsubscribe and we'll take you off the list.","No encontramos esa suscripción. Responda a cualquiera de nuestros correos con la palabra cancelar y lo quitamos de la lista.");})
+   .catch(function(){say("Something went wrong. Please try again, or reply to any of our emails with the word unsubscribe.","Algo salió mal. Intente de nuevo o responda a cualquiera de nuestros correos con la palabra cancelar.");});
+})();
+</script>
+</body></html>
