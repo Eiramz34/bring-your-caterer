@@ -1,0 +1,8 @@
+.listed-badge{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:var(--radius,14px);background:var(--card,#fff)}
+.listed-badge h2{font-size:19px;margin:0 0 6px}
+.listed-badge p{margin:0 0 10px;color:var(--muted)}
+.listed-badge .badge-preview{margin:10px 0 12px}
+.listed-badge .badge-preview img{max-width:100%;height:auto}
+.listed-badge label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.listed-badge textarea{width:100%;min-height:86px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfaf8;color:var(--ink);resize:vertical}
+.listed-badge .btn{margin-top:10px}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="64" viewBox="0 0 290 64" role="img" aria-label="Listed on Bring Your Caterer DFW">
+<rect x="1" y="1" width="288" height="62" rx="12" fill="#ffffff" stroke="#a3441f" stroke-width="2"/>
+<circle cx="32" cy="32" r="18" fill="#f6e3da"/>
+<path d="M23.5 32.5l6 6 11-12" fill="none" stroke="#a3441f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="26" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5f6862">Listed on</text>
+<text x="60" y="46" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#a3441f">Bring Your Caterer DFW</text>
+</svg>
